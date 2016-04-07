@@ -26,7 +26,7 @@ This page described modifications to NetCDF-Java and GeoTools that enable the co
 
 ### NetCDF-Java
 
-NetCDF-Java is a component of THREDDS.
+NetCDF-Java is a component of THREDDS.  
 https://github.com/bencaradocdavies/thredds/tree/rap-native-grid
 
 Modifications in this branch include:
@@ -84,23 +84,23 @@ http://localhost:8080/geoserver/web/
 
 Login with the default username/password of admin/geoserver
 
-Workspaces / Add new workspace
-Name: rap-native
+Workspaces / Add new workspace  
+Name: rap-native  
 Namespace URI: http://example.org/rap-native-grid
 
 
-Stores / Add new store
-Raster data sources / GRIB
-Workspace: rap-native
-Data source name: 1534815000600.grib2
-URL: (browse to file)
-and Save
+Stores / Add new store  
+Raster data sources / GRIB  
+Workspace: rap-native  
+Data source name: 1534815000600.grib2  
+URL: (browse to file)  
+and Save  
 
 Choose Temperature_surface and follow the Publish link
 
-Set the Declared SRS by pressing the Find button and searching for 4326.
-Select Reproject native to declared
-NAtive bounding box Compute from data
+Set the Declared SRS by pressing the Find button and searching for 4326.  
+Select Reproject native to declared  
+Native bounding box Compute from data  
 
 Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
 
@@ -143,13 +143,16 @@ Styles / New  style and add one called "temperature" with this content (everythi
 
 Layers / select rap-native:Temperature_surface / select the Publishing tab / change the Default style to temperature and hit Save
 
-Layer Groups / Add new layer group / states-on-temperature
-Add layer Temperature_surface
-Add layer states
+Layer Groups / Add new layer group / states-on-temperature  
+Add layer Temperature_surface  
+Add layer states  
 
 Bounds -4000000/1000000/4000000/8000000
 
+Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:
+```
 42103=PROJCS["WGS 84 / LCC USA",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS_1978",6378135,298.26]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic_2SP"],PARAMETER["central_meridian",-100.0],PARAMETER["latitude_of_origin",0],PARAMETER["standard_parallel_1",33.0],PARAMETER["standard_parallel_2",45.0],UNIT["Meter",1]]
+```
 
 ### WMS
 
@@ -178,13 +181,4 @@ Contains:
 </wcs:CoverageSummary>
 ```
 
-echo '1000002=PROJCS["RAPv3 Native Grid", GEOGCS["RAPv3 Native Grid GEOGCS",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563],TOWGS84[0,0,0]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9108"]],AXIS["Longitude", EAST],AXIS["Latitude", NORTH]],PROJECTION["General_Oblique"],PARAMETER["central_meridian", -106],PARAMETER["latitude_of_origin", 36],PARAMETER["scale_factor", 1.0],PARAMETER["false_easting", 0.0],PARAMETER["false_northing", 0.0],UNIT["degree", 1.0],AUTHORITY["EPSG","1000002"]]' >> data_dir/user_projections/epsg.properties
-
-echo '1000002=PROJCS["RAPv3 Native Grid", GEOGCS["RAPv3 Native Grid GEOGCS",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563],TOWGS84[0,0,0]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9108"]],AXIS["Longitude", EAST],AXIS["Latitude", NORTH]],PROJECTION["General_Oblique"],PARAMETER["central_meridian", -106],PARAMETER["latitude_of_origin", 36],PARAMETER["scale_factor", 1.0],PARAMETER["false_easting", 0.0],PARAMETER["false_northing", 0.0],UNIT["degree", 1.0],AUTHORITY["EPSG","1000002"]]' >> data_dir/user_projections/epsg.properties
-
-
-http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=DescribeCoverage&coverageid=rap-native:Temperature_surface
-
-echo '1000003=PROJCS["rotated_latitude_longitude", GEOGCS["unknown", DATUM["unknown", SPHEROID["unknown", 6371229.0, 0.0]], PRIMEM["Greenwich", 0.0], UNIT["degree", 0.017453292519943295], AXIS["Geodetic longitude", EAST], AXIS["Geodetic latitude", NORTH]], PROJECTION["General_Oblique"], PARAMETER["central_meridian", -106.0], PARAMETER["latitude_of_origin", 36.0], PARAMETER["scale_factor", 1.0], PARAMETER["false_easting", 0.0], PARAMETER["false_northing", 0.0], UNIT["m", 1.0], AXIS["Easting", EAST], AXIS["Northing", NORTH], AUTHORITY["EPSG","1000003"]]' >> data_dir/user_projections/epsg.properties
-
-echo '1000003=PROJCS["rotated_latitude_longitude", GEOGCS["unknown", DATUM["unknown", SPHEROID["unknown", 6371229.0, 0.0]], PRIMEM["Greenwich", 0.0], UNIT["degree", 0.017453292519943295], AXIS["Geodetic longitude", EAST], AXIS["Geodetic latitude", NORTH]], PROJECTION["General_Oblique"], PARAMETER["central_meridian", -106.0], PARAMETER["latitude_of_origin", 36.0], PARAMETER["scale_factor", 1.0], PARAMETER["false_easting", 0.0], PARAMETER["false_northing", 0.0], UNIT["m", 1.0], AXIS["Easting", EAST], AXIS["Northing", NORTH], AUTHORITY["EPSG","1000003"]]' >> data_dir/user_projections/netcdf.projections.properties
+WCS output coming soon.
