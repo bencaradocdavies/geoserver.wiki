@@ -26,7 +26,7 @@ This page described modifications to NetCDF-Java and GeoTools that enable the co
 
 ### NetCDF-Java
 
-NetCDF-Java is a component of THREDDS.  
+NetCDF-Java is a component of THREDDS. Checkout the ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/thredds/tree/rap-native-grid
 
 Modifications in this branch include:
@@ -42,6 +42,7 @@ Checkout the ```rap-native-grid``` branch and build with:
 
 ### GeoTools
 
+The ```rap-native-grid``` branch:
 https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
 
 Build with -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests
@@ -50,11 +51,10 @@ Build with -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests
 
 ### GeoServer
 
-There are no changes required to GeoServer. The ```rap-native-grid``` branch simply identifies the tested commit, for consistency and repeatability:
-
+There are no changes required to GeoServer. The ```rap-native-grid``` branch simply identifies the tested commit, for consistency and repeatability:  
 https://github.com/bencaradocdavies/geoserver/tree/rap-native-grid
 
-Build with -Dnetcdf.version=4.6.6-SNAPSHOT (essential to get the right artifacts).
+Build with -Dnetcdf.version=4.6.6-SNAPSHOT (essential to get the right dependencies included in the artifacts).
 ```
 cd src
 mvn -nsu -Dnetcdf.version=4.6.6-SNAPSHOT -Prelease clean install
