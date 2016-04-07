@@ -2,7 +2,7 @@
 
 ## Introduction
 
-[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model that services the continental United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
+[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model for the continental United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
 
 RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title of the GDS page, the file is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools, which together provide the functionality required by GeoServer.
 
