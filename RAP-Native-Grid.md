@@ -146,6 +146,7 @@ http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&lay
 
 See states-on-temperature.png.
 
+
 ### WCS
 
 http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities
