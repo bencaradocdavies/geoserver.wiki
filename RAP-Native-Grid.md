@@ -50,7 +50,10 @@ java -Xmx1024m -jar build/libs/toolsUI-4.6.6-SNAPSHOT.jar
 The ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
 
-Build with -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests
+Build with:
+```
+mvn -nsu -Dall -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests clean install
+```
 
 (```-Dnetcdf.version=4.6.6-SNAPSHOT``` is not really required as currently hard coded, but will be removed soon.)
 
