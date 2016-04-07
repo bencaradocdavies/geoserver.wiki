@@ -93,7 +93,7 @@ Start GeoServer using Jetty
 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 bin/startup.sh
 ```
 
-http://localhost:8080/geoserver/web/
+Navigate to the [GeoServer web interface](http://localhost:8080/geoserver/web/)
 
 Login with the default username/password of admin/geoserver
 
