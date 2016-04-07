@@ -189,14 +189,14 @@ Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with stand
 
 Now view the ```states-on-temperature``` layer group.
 
-Layer Preview / states-on-temperature and choose PNG in the dropdown:
-http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=states-on-temperature&styles=&bbox=-4000000.0,1000000.0,4000000.0,8000000.0&width=768&height=672&srs=EPSG:42103&format=image%2Fpng
+Layer Preview / states-on-temperature and choose PNG in the dropdown:  
+[WMS 1.1.0 GetMap](http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=states-on-temperature&styles=&bbox=-4000000.0,1000000.0,4000000.0,8000000.0&width=768&height=672&srs=EPSG:42103&format=image%2Fpng)
 
 ![states-on-temperature.png](states-on-temperature.png)
 
 ### WCS
 
-http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities
+[WCS 2.0.1 GeoCapabilities](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities}
 
 Contains:
 
