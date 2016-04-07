@@ -2,9 +2,41 @@
 
 ## Introduction
 
-[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
+[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model that services the continentatal United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
 
-RAP native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title, file itself is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools. This page described modifications to NetCDF-Java and GeoTools that enable the consumption of RAP native grid GRIB2 files as a GeoServer raster data source and delivery of this data via GeoServer WMS and WCS.
+RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title, file itself is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools. This page described modifications to NetCDF-Java and GeoTools that enable the consumption of RAP native grid GRIB2 files as a GeoServer raster data source and delivery of this data via GeoServer WMS and WCS.
+
+## Source
+
+*Build artifacts (zip files) are available on request.*
+
+### NetCDF-Java
+
+NetCDF-Java is a component of THREDDS.
+https://github.com/bencaradocdavies/thredds/tree/rap-native-grid
+
+Checkout the ```rap-native-grid``` branch and build with:
+```
+/gradlew clean assemble publishToMavenLocal -PpublishSources
+```
+
+### GeoTools
+
+https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
+
+Build with -Dnetcdf.version=4.6.6-SNAPSHOT
+
+(Not really required as currently hard coded, but will be removed soon.)
+
+### GeoServer
+
+Build with -Dnetcdf.version=4.6.6-SNAPSHOT (essential to get the right artifacts).
+```
+cd src
+mvn -nsu -Dnetcdf.version=4.6.6-SNAPSHOT -Prelease clean install
+mvn -nsu -Dnetcdf.version=4.6.6-SNAPSHOT assembly:attached
+```
+Built artifacts (zip file) can be found in ```src/target/release```.
 
 ## Installation
 
