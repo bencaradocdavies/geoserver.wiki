@@ -64,6 +64,8 @@ Built artifacts (zip file) can be found in ```src/target/release```.
 
 ## Installation
 
+GeoServer platform-independent binary, GRIB plugin to read grib files, and NetCDF-out plugin to deliver NetCDF via WCS.
+
 ```
 unzip /path/to/geoserver-2.9-SNAPSHOT-bin.zip
 cd geoserver-2.9-SNAPSHOT/webapps/geoserver/WEB-INF/lib
