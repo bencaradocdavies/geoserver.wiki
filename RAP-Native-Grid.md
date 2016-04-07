@@ -44,9 +44,9 @@ Checkout the ```rap-native-grid``` branch and build with:
 
 https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
 
-Build with -Dnetcdf.version=4.6.6-SNAPSHOT
+Build with -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests
 
-(Not really required as currently hard coded, but will be removed soon.)
+(```-Dnetcdf.version=4.6.6-SNAPSHOT``` is not really required as currently hard coded, but will be removed soon.)
 
 ### GeoServer
 
