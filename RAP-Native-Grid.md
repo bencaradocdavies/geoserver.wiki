@@ -17,9 +17,15 @@ This page described modifications to NetCDF-Java and GeoTools that enable the co
 NetCDF-Java is a component of THREDDS.
 https://github.com/bencaradocdavies/thredds/tree/rap-native-grid
 
+Modifications in this branch include:
+* Support for reading GRIB2 GDS template 32769
+* Fixes for reading the related rotated latitude/longitude GRIB2 GDS template 1
+* Support for presenting rotated latitude/longitude GRIB2 grids as a [CF Conventions compliant rotated pole grid](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch05s06.html)
+* More flexible support for GRIB2 FSL and NCEP level codes whose presence in RAP native grid files was not anticipated by the authors of GRIB2 support on NetCDF-Java
+
 Checkout the ```rap-native-grid``` branch and build with:
 ```
-/gradlew clean assemble publishToMavenLocal -PpublishSources
+./gradlew clean assemble publishToMavenLocal -PpublishSources
 ```
 
 ### GeoTools
