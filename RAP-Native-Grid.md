@@ -150,7 +150,7 @@ Styles / New  style and add one called "temperature" with this content (everythi
 </StyledLayerDescriptor>
 ```
 
-Note that this is a naive ColorMap and production should use perceptually uniform colormaps. See this [discussion from the Matplotlib user manual](http://matplotlib.org/users/colormaps.html).
+Note that this is a naïve ColorMap and production should use perceptually uniform colormaps. See this [discussion from the Matplotlib user manual](http://matplotlib.org/users/colormaps.html).
 
 Layers / select rap-native:Temperature_surface / select the Publishing tab / change the Default style to temperature and hit Save
 
