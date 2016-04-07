@@ -1,6 +1,10 @@
 # GeoServer support for RAP native grid GRIB2 files
 
-[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/)
+## Introduction
+
+[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
+
+RAP native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title, file itself is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools. This page described modifications to NetCDF-Java and GeoTools that enable the consumption of RAP native grid GRIB2 files as a GeoServer raster data source and delivery of this data via GeoServer WMS and WCS.
 
 ## Installation
 
