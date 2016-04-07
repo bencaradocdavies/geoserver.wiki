@@ -4,7 +4,7 @@
 
 [RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model that services the continental United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
 
-RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title, file itself is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools.
+RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title of the GDS page, the file is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools, which together provide the functionality required by GeoServer.
 
 This page described modifications to NetCDF-Java and GeoTools that enable the consumption of RAP native grid GRIB2 files as a GeoServer raster data source and delivery of this data via GeoServer WMS and WCS.
 
@@ -40,6 +40,11 @@ Checkout the ```rap-native-grid``` branch and build with:
 ./gradlew clean assemble publishToMavenLocal -PpublishSources
 ```
 
+In addition to building the branch, this command also builds the Swing NetCDF-Java Tools UI, which can be started and used to browse NetCDF/GRIB2 files with:
+```
+java -Xmx1024m -jar build/libs/toolsUI-4.6.6-SNAPSHOT.jar
+```
+
 ### GeoTools
 
 The ```rap-native-grid``` branch:
@@ -48,6 +53,9 @@ https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
 Build with -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests
 
 (```-Dnetcdf.version=4.6.6-SNAPSHOT``` is not really required as currently hard coded, but will be removed soon.)
+
+GeoTools changes:
+* Support for NetCDF files with rotated pole projections, and thus also RAP native grid GRIB2 files that are presented to GeoTools using the
 
 ### GeoServer
 
