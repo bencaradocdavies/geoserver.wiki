@@ -144,8 +144,7 @@ Bounds -4000000/1000000/4000000/8000000
 Layer Preview / states-on-temperature and choose PNG in the dropdown:
 http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=states-on-temperature&styles=&bbox=-4000000.0,1000000.0,4000000.0,8000000.0&width=768&height=672&srs=EPSG:42103&format=image%2Fpng
 
-See states-on-temperature.png.
-
+![states-on-temperature.png](states-on-temperature.png)
 
 ### WCS
 
