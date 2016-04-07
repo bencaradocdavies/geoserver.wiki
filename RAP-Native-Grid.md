@@ -16,7 +16,7 @@ This page described modifications to NetCDF-Java and GeoTools that enable the co
     * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```
     * [[GEOT-5396] Incorrect latitude_of_origin in General Oblique transform](https://osgeo-org.atlassian.net/browse/GEOT-5396); workaround is an adjustment to ```latitude_of_origin``` in code.
 * GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
-* WMS appears to work correctly as detailed below. See the well-known ```topp:states``` overlaid on ```Temperature_surface``` from RAP.
+* WMS appears to work correctly as detailed below. See the well-known ```topp:states``` overlaid on ```Temperature_surface``` from RAP, rendered on a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North:
 ![image](states-on-temperature.png)
 * Testing of WCS is yet to be completed.
 
