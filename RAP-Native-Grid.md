@@ -8,6 +8,15 @@ RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nc
 
 This page described modifications to NetCDF-Java and GeoTools that enable the consumption of RAP native grid GRIB2 files as a GeoServer raster data source and delivery of this data via GeoServer WMS and WCS.
 
+## Status
+
+* NetCDF-Java changes are complete but have not yet been submitted upstream. They are currently a modification of NetCDF-Java master (4.6.6-SNAPSHOT). Issues:
+    * [Pending THREDDS GitHub branch changes](http://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2016/msg00010.html)
+* GeoTools changes are complete but have not yet been submitted upstream. Two outstanding issues:
+    * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395)
+    * [[GEOT-5396] Incorrect latitude_of_origin in General Oblique transform](https://osgeo-org.atlassian.net/browse/GEOT-5396)
+* GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
+
 ## Source
 
 **Built artifacts (zip files) are available on request.**
