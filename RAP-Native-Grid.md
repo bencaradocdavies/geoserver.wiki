@@ -196,7 +196,7 @@ Layer Preview / states-on-temperature and choose PNG in the dropdown:
 
 ### WCS
 
-[WCS 2.0.1 GeoCapabilities](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities}
+[WCS 2.0.1 GeoCapabilities](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities)
 
 Contains:
 
