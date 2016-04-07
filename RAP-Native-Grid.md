@@ -75,6 +75,8 @@ cd ../../../..
 
 ## Walkthough
 
+### Start
+
 Start GeoServer using Jetty
 ```
 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 bin/startup.sh
@@ -84,10 +86,13 @@ http://localhost:8080/geoserver/web/
 
 Login with the default username/password of admin/geoserver
 
+### Workspace
+
 Workspaces / Add new workspace  
 Name: rap-native  
 Namespace URI: http://example.org/rap-native-grid
 
+### Store
 
 Stores / Add new store  
 Raster data sources / GRIB  
@@ -95,6 +100,8 @@ Workspace: rap-native
 Data source name: 1534815000600.grib2  
 URL: (browse to file)  
 and Save  
+
+### Layer
 
 Choose Temperature_surface and follow the Publish link
 
@@ -105,6 +112,8 @@ Native bounding box Compute from data
 Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
 
 Press Save.
+
+### Style
 
 Styles / New  style and add one called "temperature" with this content (everything else as default) and press Submit:
 
@@ -141,7 +150,13 @@ Styles / New  style and add one called "temperature" with this content (everythi
 </StyledLayerDescriptor>
 ```
 
+Note that this is a naive ColorMap and production should use perceptually uniform colormaps. See this [discussion from the Matplotlib user manual](http://matplotlib.org/users/colormaps.html).
+
 Layers / select rap-native:Temperature_surface / select the Publishing tab / change the Default style to temperature and hit Save
+
+### Layer group
+
+A layer group is an easy way of layering the well-known ```topp:states``` layer on the RAP native grid ```Temperature_surface``` to see if they line up.
 
 Layer Groups / Add new layer group / states-on-temperature  
 Add layer Temperature_surface  
@@ -155,6 +170,8 @@ Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with stand
 ```
 
 ### WMS
+
+Now view the ```states-on-temperature``` layer group.
 
 Layer Preview / states-on-temperature and choose PNG in the dropdown:
 http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=states-on-temperature&styles=&bbox=-4000000.0,1000000.0,4000000.0,8000000.0&width=768&height=672&srs=EPSG:42103&format=image%2Fpng
