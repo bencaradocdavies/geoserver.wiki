@@ -8,7 +8,7 @@ RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nc
 
 ## Source
 
-*Build artifacts (zip files) are available on request.*
+**Built artifacts (zip files) are available on request.**
 
 ### NetCDF-Java
 
@@ -29,6 +29,10 @@ Build with -Dnetcdf.version=4.6.6-SNAPSHOT
 (Not really required as currently hard coded, but will be removed soon.)
 
 ### GeoServer
+
+There are no changes required to GeoServer. The ```rap-native-grid``` branch simply identifies the tested commit, for consistency and repeatability:
+
+https://github.com/bencaradocdavies/geoserver/tree/rap-native-grid
 
 Build with -Dnetcdf.version=4.6.6-SNAPSHOT (essential to get the right artifacts).
 ```
