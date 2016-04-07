@@ -1,5 +1,8 @@
 # GeoServer support for RAP native grid GRIB2 files
 
+![image](states-on-temperature.png)
+```topp:states``` overlaid on ```Temperature_surface``` from an RAP native GRIB2 file, rendered on a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North.
+
 ## Introduction
 
 [RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model for the continental United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
@@ -16,8 +19,7 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
     * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```
     * [[GEOT-5396] Incorrect latitude_of_origin in General Oblique transform](https://osgeo-org.atlassian.net/browse/GEOT-5396); workaround is an adjustment to ```latitude_of_origin``` in code.
 * GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
-* WMS appears to work correctly as detailed below. See the well-known ```topp:states``` overlaid on ```Temperature_surface``` from RAP, rendered on a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North:
-![image](states-on-temperature.png)
+* WMS appears to work correctly.
 * Testing of WCS is yet to be completed.
 
 ## Source
