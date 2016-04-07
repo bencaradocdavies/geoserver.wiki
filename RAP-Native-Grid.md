@@ -55,7 +55,8 @@ Build with -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests
 (```-Dnetcdf.version=4.6.6-SNAPSHOT``` is not really required as currently hard coded, but will be removed soon.)
 
 GeoTools changes:
-* Support for NetCDF files with rotated pole projections, and thus also RAP native grid GRIB2 files that are presented to GeoTools using the
+* Support for NetCDF files with rotated pole projections
+    * This includes RAP native grid GRIB2 files, which are read by NetCDF-Java and presented to GeoTools using the ```NetcdfDataSet``` API.
 
 ### GeoServer
 
