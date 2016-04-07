@@ -2,7 +2,7 @@
 
 ## Introduction
 
-[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model that services the continentatal United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
+[RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model that services the continental United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
 
 RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_temp3-32769.shtml). Despite the title, file itself is unstaggered. The grid uses a rotated latitude/longitude (also known as a rotated pole) grid that is not supported by NetCDF-Java or by GeoTools.
 
@@ -13,9 +13,12 @@ This page described modifications to NetCDF-Java and GeoTools that enable the co
 * NetCDF-Java changes are complete but have not yet been submitted upstream. They are currently a modification of NetCDF-Java master (4.6.6-SNAPSHOT). Issues:
     * [Pending THREDDS GitHub branch changes](http://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2016/msg00010.html)
 * GeoTools changes are complete but have not yet been submitted upstream. Two outstanding issues:
-    * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395)
-    * [[GEOT-5396] Incorrect latitude_of_origin in General Oblique transform](https://osgeo-org.atlassian.net/browse/GEOT-5396)
+    * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```
+    * [[GEOT-5396] Incorrect latitude_of_origin in General Oblique transform](https://osgeo-org.atlassian.net/browse/GEOT-5396); workaround is an adjustment to ```latitude_of_origin``` in code.
 * GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
+* WMS appears to work correctly as detailed below. See the well-known ```topp:states``` overlaid on ```Temperature_surface``` from RAP.
+![image](states-on-temperature.png)
+* Testing of WCS is yet to be completed.
 
 ## Source
 
