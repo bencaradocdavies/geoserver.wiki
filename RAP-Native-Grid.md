@@ -91,7 +91,7 @@ cd ../../../..
 
 ### Start
 
-Start GeoServer using Jetty
+Start GeoServer using Jetty. ```JAVA_HOME``` must be set; on Linux this can be done with (for example):
 ```
 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 bin/startup.sh
 ```
