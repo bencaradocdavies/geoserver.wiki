@@ -105,10 +105,12 @@ Namespace URI: http://example.org/rap-native-grid
 
 ### Store
 
+The GeoServer web interface requires GRIB2 files to have a recognised GRIB2 file extention such as ```.grib2```.
+
 Stores / Add new store  
 Raster data sources / GRIB  
 Workspace: rap-native  
-Data source name: 1534815000600.grib2  
+Data source name: 1534815000600.grib2 (could be anything)  
 URL: (browse to file)  
 and Save  
 
