@@ -26,6 +26,11 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
 
 **Built artifacts (zip files) are available on request.**
 
+### Requirements
+
+* Java 8 is required for both GeoTools and GeoServer master.
+* Maven 3.3.9 was used to build GeoTools and GeoServer.
+
 ### NetCDF-Java
 
 NetCDF-Java is a component of THREDDS. Checkout the ```master`` branch:  
@@ -35,6 +40,8 @@ Build with:
 ```
 ./gradlew clean assemble publishToMavenLocal
 ```
+
+This will yield ```4.6.6-SNAPSHOT``` artifacts in your local directory.
 
 In addition to building the branch, this command also builds the Swing NetCDF-Java Tools UI, which can be started and used to browse NetCDF/GRIB2 files with:
 ```
@@ -49,31 +56,35 @@ Modifications in this branch include:
 
 ### GeoTools
 
-The ```rap-native-grid``` branch:  
+Check out the GeoTools ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
 
-Build with:
-```
-mvn -nsu -Dall -Dnetcdf.version=4.6.6-SNAPSHOT -DskipTests clean install
-```
 
-(```-Dnetcdf.version=4.6.6-SNAPSHOT``` is not really required as currently hard coded, but will be removed soon.)
+
+Build with (Java 8 and Maven 3.3.9):
+```
+mvn -nsu -DskipTests -Dall clean install
+```
 
 Modifications in this branch:
+* Dependency on NetCDF-Java ```4.6.6-SNAPSHOT``` to use the custom local build above.
 * Support for NetCDF files with rotated pole projections. This includes RAP native grid GRIB2 files, which are read by NetCDF-Java and presented to GeoTools using the NetCDF-Java ```NetcdfDataSet``` API.
 
 ### GeoServer
 
-There are no changes required to GeoServer. The ```rap-native-grid``` branch simply identifies the tested commit, for consistency and repeatability:  
+Check out the GeoServer ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/geoserver/tree/rap-native-grid
 
-Build with -Dnetcdf.version=4.6.6-SNAPSHOT (essential to get the right dependencies included in the artifacts).
+Build:
 ```
 cd src
-mvn -nsu -Dnetcdf.version=4.6.6-SNAPSHOT -Prelease clean install
-mvn -nsu -Dnetcdf.version=4.6.6-SNAPSHOT assembly:attached
+mvn -nsu -DskipTests -Prelease clean install
+mvn -nsu -assembly:attached
 ```
 Built artifacts (zip file) can be found in ```src/target/release```.
+
+* Dependency on NetCDF-Java ```4.6.6-SNAPSHOT``` to use the custom local build.
+* Fix for WCS output dimension handling.
 
 ## Installation
 
