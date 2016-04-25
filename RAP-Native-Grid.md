@@ -56,34 +56,28 @@ Modifications in this branch include:
 
 ### GeoTools
 
-Check out the GeoTools ```rap-native-grid``` branch:  
+Check out and build the GeoTools ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
-
-
-
-Build with (Java 8 and Maven 3.3.9):
 ```
 mvn -nsu -DskipTests -Dall clean install
 ```
-
-Modifications in this branch:
-* Dependency on NetCDF-Java ```4.6.6-SNAPSHOT``` to use the custom local build above.
-* Support for NetCDF files with rotated pole projections. This includes RAP native grid GRIB2 files, which are read by NetCDF-Java and presented to GeoTools using the NetCDF-Java ```NetcdfDataSet``` API.
+Changes in this branch:
+* Dependency on NetCDF-Java custom local build ```4.6.6-SNAPSHOT```.
+* Support for NetCDF files with rotated pole projections. This includes RAP native grid GRIB2 files, which are read by NetCDF-Java and presented to GeoTools using the NetCDF-Java CDM API.
 
 ### GeoServer
 
-Check out the GeoServer ```rap-native-grid``` branch:  
+Check out and build the GeoServer ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/geoserver/tree/rap-native-grid
-
-Build:
 ```
 cd src
 mvn -nsu -DskipTests -Prelease clean install
-mvn -nsu -assembly:attached
+mvn -nsu assembly:attached
 ```
 Built artifacts (zip file) can be found in ```src/target/release```.
 
-* Dependency on NetCDF-Java ```4.6.6-SNAPSHOT``` to use the custom local build.
+Changes in this branch:
+* Dependency on NetCDF-Java custom local build ```4.6.6-SNAPSHOT```.
 * Fix for WCS output dimension handling.
 
 ## Installation
