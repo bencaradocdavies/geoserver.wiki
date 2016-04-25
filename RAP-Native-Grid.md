@@ -28,12 +28,12 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
 
 ### NetCDF-Java
 
-NetCDF-Java is a component of THREDDS. Checkout the ```rap-native-grid``` branch:  
-https://github.com/bencaradocdavies/thredds/tree/rap-native-grid
+NetCDF-Java is a component of THREDDS. Checkout the ```master`` branch:  
+https://github.com/Unidata/thredds/tree/master
 
 Build with:
 ```
-./gradlew clean assemble publishToMavenLocal -PpublishSources
+./gradlew clean assemble publishToMavenLocal
 ```
 
 In addition to building the branch, this command also builds the Swing NetCDF-Java Tools UI, which can be started and used to browse NetCDF/GRIB2 files with:
