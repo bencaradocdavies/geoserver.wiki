@@ -3,6 +3,7 @@
 ![image](states-on-temperature.png)
 ```topp:states``` overlaid on ```Temperature_surface``` from an RAP native GRIB2 file, rendered in a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North.
 
+
 ## Introduction
 
 [RapidRefresh (RAP)](http://rapidrefresh.noaa.gov/) is a weather forecast model for the continental United States: "The Rapid Refresh is the continental-scale NOAA hourly-updated assimilation/modeling system operational at NCEP."
@@ -11,25 +12,29 @@ RAPv3 native grid output is a GRIB2 file with [GDS template 32769](http://www.nc
 
 This page describes modifications to NetCDF-Java and GeoTools to enable the consumption of RAP native grid GRIB2 files as a GeoServer raster data source to permit delivery of this data via GeoServer WMS and WCS.
 
+
 ## Status
 
-* NetCDF-Java changes are complete but have not yet been submitted upstream. They are currently a modification of NetCDF-Java master (4.6.6-SNAPSHOT). Issues:
+* NetCDF-Java changes are complete but and have been fully merged on the ```master``` branch (4.6.6-SNAPSHOT). Issues:
     * [Pending THREDDS GitHub branch changes](http://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2016/msg00010.html)
 * GeoTools changes are complete but have not yet been submitted upstream. Two outstanding issues:
     * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```
-    * [[GEOT-5396] Incorrect latitude_of_origin in General Oblique transform](https://osgeo-org.atlassian.net/browse/GEOT-5396); workaround is an adjustment to ```latitude_of_origin``` in code.
 * GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
-* WMS appears to work correctly.
-* Testing of WCS is yet to be completed.
+* WMS is working and tested.
+* WCS is working and tested with both NetCDF-3 and NetCDF-4 output.
+* Imagemosaic has not yet been tested.
 
-## Source
 
-**Built artifacts (zip files) are available on request.**
+## Build
+
+**Built artifacts (zip files) are available on request.** Downloading these will remove the need to build from source.
+
 
 ### Requirements
 
 * Java 8 is required for both GeoTools and GeoServer master.
 * Maven 3.3.9 was used to build GeoTools and GeoServer.
+
 
 ### NetCDF-Java
 
@@ -48,11 +53,12 @@ In addition to building the branch, this command also builds the Swing NetCDF-Ja
 java -Xmx1024m -jar build/libs/toolsUI-4.6.6-SNAPSHOT.jar
 ```
 
-Modifications in this branch include:
+Changes now merged into ```master``` include:
 * Support for reading GRIB2 GDS template 32769
 * Fixes for reading the related rotated latitude/longitude GRIB2 GDS template 1
 * Support for presenting rotated latitude/longitude GRIB2 grids as a [CF Conventions compliant rotated pole grid](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch05s06.html)
 * More flexible support for GRIB2 FSL and NCEP level codes whose presence in RAP native grid files was not anticipated by the authors of GRIB2 support on NetCDF-Java
+
 
 ### GeoTools
 
@@ -64,6 +70,7 @@ mvn -nsu -DskipTests -Dall clean install
 Changes in this branch:
 * Dependency on NetCDF-Java custom local build ```4.6.6-SNAPSHOT```.
 * Support for NetCDF files with rotated pole projections. This includes RAP native grid GRIB2 files, which are read by NetCDF-Java and presented to GeoTools using the NetCDF-Java CDM API.
+
 
 ### GeoServer
 
