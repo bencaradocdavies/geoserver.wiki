@@ -16,9 +16,9 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
 ## Status
 
 * NetCDF-Java changes are complete and have been fully merged on the ```master``` branch (4.6.6-SNAPSHOT). Issues:
-    * [Pending THREDDS GitHub branch changes](http://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2016/msg00010.html)
+    * [Pending THREDDS GitHub branch changes](http://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2016/msg00010.html).
 * GeoTools changes are complete but have not yet been submitted upstream. Issues:
-    * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```
+    * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```.
 * GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
 * WMS is working and tested.
 * WCS is working and tested with both NetCDF-3 and NetCDF-4 output.
@@ -56,10 +56,10 @@ java -Xmx1024m -jar build/libs/toolsUI-4.6.6-SNAPSHOT.jar
 ```
 
 Changes now merged into ```master``` include:
-* Support for reading GRIB2 GDS template 32769
-* Fixes for reading the related rotated latitude/longitude GRIB2 GDS template 1
-* Support for presenting rotated latitude/longitude GRIB2 grids as a [CF Conventions compliant rotated pole grid](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch05s06.html)
-* More flexible support for GRIB2 FSL and NCEP level codes whose presence in RAP native grid files was not anticipated by the authors of GRIB2 support on NetCDF-Java
+* Support for reading GRIB2 GDS template 32769.
+* Fixes for reading the related rotated latitude/longitude GRIB2 GDS template 1.
+* Support for presenting rotated latitude/longitude GRIB2 grids as a [CF Conventions compliant rotated pole grid](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch05s06.html).
+* More flexible support for GRIB2 FSL and NCEP level codes whose presence in RAP native grid files was not anticipated by the authors of GRIB2 support on NetCDF-Java.
 
 
 ### GeoTools
@@ -142,20 +142,20 @@ Stores / Add new store then Raster data sources / GRIB:
 * Workspace: rap  
 * Data source name: rap00 (could be anything)  
 * URL: (browse to file)  
-* Press Save  
+* Press Save.
 
 Wait for coverage indices to be created. This took six minutes and 40 seconds on a slow desktop.
 
 
 ### Layer
 
-Choose Temperature_surface and follow the Publish link
+Choose ```Temperature_surface``` and follow the Publish link
 
 Minimal required SRS setup (does not matter but must be set):
 
 * Set the Declared SRS by pressing the Find button and searching for 4326.  
 
-* Select Reproject native to declared  
+* Select Reproject native to declared  .
 
 * Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
 
@@ -204,7 +204,7 @@ Note that this is a naïve ColorMap and production should use perceptually unifo
 In Layers:
 * Select ```rap:Temperature_surface```
 * Select the Publishing tab
-* cChange the Default style to ```temperature```
+* Change the Default style to ```temperature```
 * Press Save
 
 
@@ -213,14 +213,15 @@ In Layers:
 A layer group is an easy way of layering the well-known ```topp:states``` layer on the RAP native grid ```Temperature_surface``` to see if they line up.
 
 Layer Groups / Add new layer group:
-* Name: states-on-temperature  
-* Add layer Temperature_surface  
-* Add layer states  
+* Name: ```states-on-temperature``` 
+* Add layer ```Temperature_surface``` 
+* Add layer ```states```  
 * Set Bounds to -4000000/1000000/4000000/8000000
-* Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:```
+* Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:
+```
 42103=PROJCS["WGS 84 / LCC USA",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS_1978",6378135,298.26]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic_2SP"],PARAMETER["central_meridian",-100.0],PARAMETER["latitude_of_origin",0],PARAMETER["standard_parallel_1",33.0],PARAMETER["standard_parallel_2",45.0],UNIT["Meter",1]]
 ```
-* Press Save
+* Press Save.
 
 ## WMS
 
