@@ -106,20 +106,19 @@ Login with the default username/password of admin/geoserver
 
 ## Configuration
 
-Workspaces / Add new workspace  
-Name: rap  
-Namespace URI: http://rapidrefresh.noaa.gov/ (arbitrary so why not point home)
+Workspaces / Add new workspace:
+ * Name: rap  
+* Namespace URI: http://rapidrefresh.noaa.gov/ (arbitrary so why not point home)
 
 ### Store
 
 The GeoServer web interface requires GRIB2 files to have a recognised GRIB2 file extension such as ```.grib2```. A symbolic link will work and the link target will be used for all operations.
 
-Stores / Add new store  
-Raster data sources / GRIB  
-Workspace: rap  
-Data source name: rap00 (could be anything)  
-URL: (browse to file)  
-and Save  
+Stores / Add new store then Raster data sources / GRIB: 
+* Workspace: rap  
+* Data source name: rap00 (could be anything)  
+* URL: (browse to file)  
+* Press Save  
 
 Wait for coverage indices to be created. This took six minutes and 40 seconds on a slow desktop.
 
@@ -127,13 +126,15 @@ Wait for coverage indices to be created. This took six minutes and 40 seconds on
 
 Choose Temperature_surface and follow the Publish link
 
-Set the Declared SRS by pressing the Find button and searching for 4326.  
-Select Reproject native to declared  
-Native bounding box Compute from data  
+Minimal required SRS setup (does not matter but must be set):
 
-Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
+* Set the Declared SRS by pressing the Find button and searching for 4326.  
 
-Press Save.
+* Select Reproject native to declared  
+
+* Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
+
+* Press Save.
 
 ### Style
 
