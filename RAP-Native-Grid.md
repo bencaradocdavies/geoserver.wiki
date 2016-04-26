@@ -93,8 +93,6 @@ unzip /path/to//geoserver-2.9-SNAPSHOT-netcdf-out-plugin.zip
 cd ../../../..
 ```
 
-## Walkthough
-
 ### Start
 
 Start GeoServer using Jetty. ```JAVA_HOME``` must be set; on Linux this can be done with (for example):
@@ -106,22 +104,24 @@ Navigate to the [GeoServer web interface on localhost:8080](http://localhost:808
 
 Login with the default username/password of admin/geoserver
 
-### Workspace
+## Configuration
 
 Workspaces / Add new workspace  
-Name: rap-native  
-Namespace URI: http://example.org/rap-native-grid
+Name: rap  
+Namespace URI: http://rapidrefresh.noaa.gov/ (arbitrary so why not point home)
 
 ### Store
 
-The GeoServer web interface requires GRIB2 files to have a recognised GRIB2 file extention such as ```.grib2```.
+The GeoServer web interface requires GRIB2 files to have a recognised GRIB2 file extension such as ```.grib2```. A symbolic link will work and the link target will be used for all operations.
 
 Stores / Add new store  
 Raster data sources / GRIB  
-Workspace: rap-native  
-Data source name: 1534815000600.grib2 (could be anything)  
+Workspace: rap  
+Data source name: rap00 (could be anything)  
 URL: (browse to file)  
 and Save  
+
+Wait for coverage indices to be created. This took six minutes and 40 seconds on a slow desktop.
 
 ### Layer
 
@@ -191,7 +191,7 @@ Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with stand
 42103=PROJCS["WGS 84 / LCC USA",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS_1978",6378135,298.26]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic_2SP"],PARAMETER["central_meridian",-100.0],PARAMETER["latitude_of_origin",0],PARAMETER["standard_parallel_1",33.0],PARAMETER["standard_parallel_2",45.0],UNIT["Meter",1]]
 ```
 
-### WMS
+## WMS
 
 Now view the ```states-on-temperature``` layer group.
 
@@ -204,7 +204,7 @@ Layer Preview / states-on-temperature and choose PNG in the dropdown:
 
 ### Capabilities
 
-[WCS 2.0.1 GetCapabilities on localhost:8080](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities)
+Request: [```localhost:8080``` WCS 2.0.1 GetCapabilities](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities)
 
 Contains:
 
@@ -224,11 +224,11 @@ Contains:
 
 ### NetCDF-3 output
 
-Request: [GetCoverage ```rap__Temperature_surface``` in NetCDF-3 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+Request: [```localhost:8080``` WCS 2.0.1 GetCoverage for```rap__Temperature_surface``` in NetCDF-3 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 Output: [rap__Temperature_surface.nc](rap__Temperature_surface.nc)
 
-Output of ```ncdump -h rap__Temperature_surface.nc```
+Output of ```ncdump -h rap__Temperature_surface.nc```:
 ```
 netcdf rap__Temperature_surface {
 dimensions:
@@ -281,16 +281,13 @@ variables:
 
 Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/latest/en/user/extensions/netcdf-out/nc4.html) and changing request to use```format=application/x-netcdf4```.
 
-Request: [GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+Request: [```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
-(Only change is ```format=application/x-netcdf4```).
+Output: [rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
 
-[rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
+### Panoply
 
-#### Panoply
-
-Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/):
+Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/) ([rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF5 metadata):
 
 ![rap__Temperature_surface.nc.panoply.png](rap__Temperature_surface.nc.panoply.png)
 
-[rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF5 metadata.
