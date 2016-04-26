@@ -15,7 +15,7 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
 
 ## Status
 
-* NetCDF-Java changes are complete but and have been fully merged on the ```master``` branch (4.6.6-SNAPSHOT). Issues:
+* NetCDF-Java changes are complete and have been fully merged on the ```master``` branch (4.6.6-SNAPSHOT). Issues:
     * [Pending THREDDS GitHub branch changes](http://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2016/msg00010.html)
 * GeoTools changes are complete but have not yet been submitted upstream. Two outstanding issues:
     * [[GEOT-5395] Build failure in gt-grib with -Dnetcdf.version=4.6.4 or later](https://osgeo-org.atlassian.net/browse/GEOT-5395); workaround is to build GeoTools with ```-DskipTests```
