@@ -120,6 +120,9 @@ JAVA_OPTS="-Xmx1024m" bin/startup.sh
 ```
 (The extra heap may not be necessay.)
 
+## Data
+
+[Latest RAP WRF native grid GRIB2 files from ESRL THREDDS](http://esrl.noaa.gov/gsd/thredds/catalog/rap/full/wrfnat/catalog.html)
 
 ## Configuration
 Navigate to the [GeoServer web interface on localhost:8080](http://localhost:8080/geoserver/web/).
