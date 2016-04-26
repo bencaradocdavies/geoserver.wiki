@@ -126,11 +126,13 @@ Navigate to the [GeoServer web interface on localhost:8080](http://localhost:808
 
 Login with the default username/password of admin/geoserver
 
+
 ### Workspace
 
 Workspaces / Add new workspace:
- * Name: rap  
+* Name: rap  
 * Namespace URI: http://rapidrefresh.noaa.gov/ (arbitrary so why not point home)
+
 
 ### Store
 
@@ -143,6 +145,7 @@ Stores / Add new store then Raster data sources / GRIB:
 * Press Save  
 
 Wait for coverage indices to be created. This took six minutes and 40 seconds on a slow desktop.
+
 
 ### Layer
 
@@ -157,6 +160,7 @@ Minimal required SRS setup (does not matter but must be set):
 * Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
 
 * Press Save.
+
 
 ### Style
 
@@ -197,22 +201,26 @@ Styles / New  style and add one called "temperature" with this content (everythi
 
 Note that this is a naïve ColorMap and production should use perceptually uniform colormaps. See the [discussion and examples in the Matplotlib user manual](http://matplotlib.org/users/colormaps.html).
 
-Layers / select rap-native:Temperature_surface / select the Publishing tab / change the Default style to temperature and hit Save
+In Layers:
+* Select ```rap:Temperature_surface```
+* Select the Publishing tab
+* cChange the Default style to ```temperature```
+* Press Save
+
 
 ### Layer group
 
 A layer group is an easy way of layering the well-known ```topp:states``` layer on the RAP native grid ```Temperature_surface``` to see if they line up.
 
-Layer Groups / Add new layer group / states-on-temperature  
-Add layer Temperature_surface  
-Add layer states  
-
-Bounds -4000000/1000000/4000000/8000000
-
-Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:
-```
+Layer Groups / Add new layer group:
+* Name: states-on-temperature  
+* Add layer Temperature_surface  
+* Add layer states  
+* Set Bounds to -4000000/1000000/4000000/8000000
+* Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:```
 42103=PROJCS["WGS 84 / LCC USA",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS_1978",6378135,298.26]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic_2SP"],PARAMETER["central_meridian",-100.0],PARAMETER["latitude_of_origin",0],PARAMETER["standard_parallel_1",33.0],PARAMETER["standard_parallel_2",45.0],UNIT["Meter",1]]
 ```
+* Press Save
 
 ## WMS
 
@@ -224,6 +232,7 @@ Layer Preview / states-on-temperature and choose PNG in the dropdown:
 ![states-on-temperature.png](states-on-temperature.png)
 
 ## WCS
+
 
 ### Capabilities
 
@@ -300,6 +309,8 @@ variables:
 		lambert_conformal_conic:GeoTransform = "-6910592.926608178 13588.405047763214 0.0 9671782.893228794 0.0 -12734.590890487716" ;
 }
 ```
+
+
 ### NetCDF-4 output
 
 Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/latest/en/user/extensions/netcdf-out/nc4.html) and changing request to use```format=application/x-netcdf4```.
@@ -307,6 +318,7 @@ Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/l
 Request: [```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 Output: [rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
+
 
 ### Panoply
 
