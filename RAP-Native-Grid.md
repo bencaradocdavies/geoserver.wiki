@@ -208,16 +208,33 @@ Contains:
 
 ```
 <wcs:CoverageSummary>
-<wcs:CoverageId>rap-native__Temperature_surface</wcs:CoverageId>
-<wcs:CoverageSubtype>RectifiedGridCoverage</wcs:CoverageSubtype>
+<wcs:CoverageId>rap__Temperature_surface</wcs:CoverageId><wcs:CoverageSubtype>RectifiedGridCoverage</wcs:CoverageSubtype>
 <ows:WGS84BoundingBox>
 <ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
 <ows:UpperCorner>180.0 90.0</ows:UpperCorner>
-</ows:WGS84BoundingBox><ows:BoundingBox crs="http://www.opengis.net/def/crs/EPSG/0/EPSG:4326">
+</ows:WGS84BoundingBox>
+<ows:BoundingBox crs="http://www.opengis.net/def/crs/EPSG/0/EPSG:4326">
 <ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
 <ows:UpperCorner>180.0 90.0</ows:UpperCorner>
 </ows:BoundingBox>
-</wcs:CoverageSummary>
-```
+</wcs:CoverageSummary>```
 
-WCS output coming soon.
+#### NetCDF 3 output
+
+http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103
+
+[rap__Temperature_surface.nc](rap__Temperature_surface.nc)
+
+#### NetCDF 4 output
+
+http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103
+
+[rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
+
+#### Panoply
+
+Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/):
+
+![rap__Temperature_surface.nc.panoply.png](rap__Temperature_surface.nc.panoply.png)
+
+[rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF 5 metadata.
