@@ -80,31 +80,42 @@ Changes in this branch:
 * Dependency on NetCDF-Java custom local build ```4.6.6-SNAPSHOT```.
 * Fix for WCS output dimension handling.
 
-## Installation
 
-GeoServer platform-independent binary, GRIB plugin to read grib files, and NetCDF-out plugin to deliver NetCDF via WCS.
+## Install GeoServer
 
+This example uses:
+
+* GeoServer platform-independent binary
+* GRIB plugin to read grib files
+* NetCDF-out plugin to deliver NetCDF via WCS.
+
+In ```bash``` on Linux:
 ```
-unzip /path/to/geoserver-2.9-SNAPSHOT-bin.zip
-cd geoserver-2.9-SNAPSHOT/webapps/geoserver/WEB-INF/lib
-unzip /path/to/geoserver-2.9-SNAPSHOT-grib-plugin.zip
-unzip /path/to//geoserver-2.9-SNAPSHOT-netcdf-out-plugin.zip
-# either accept or reject the duplicates
-cd ../../../..
+ZIP_DIR=/path/to/geoserver/zip/files
+unzip $ZIP_DIR/geoserver-2.9-SNAPSHOT-bin.zip
+(
+    cd geoserver-2.9-SNAPSHOT/webapps/geoserver/WEB-INF/lib
+    unzip -o $ZIP_DIR/geoserver-2.9-SNAPSHOT-grib-plugin.zip
+    unzip -o $ZIP_DIR/geoserver-2.9-SNAPSHOT-netcdf-out-plugin.zip
+)
+cd geoserver-2.9-SNAPSHOT
 ```
 
-### Start
+## Start GeoServer
 
-Start GeoServer using Jetty. ```JAVA_HOME``` must be set; on Linux this can be done with (for example):
+In ```bash``` on Linux:
 ```
-JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 bin/startup.sh
+JAVA_OPTS="-Xmx1024m" bin/startup.sh
 ```
+(The extra heap may not be necessay.)
 
+
+## Configuration
 Navigate to the [GeoServer web interface on localhost:8080](http://localhost:8080/geoserver/web/).
 
 Login with the default username/password of admin/geoserver
 
-## Configuration
+### Workspace
 
 Workspaces / Add new workspace:
  * Name: rap  
