@@ -217,7 +217,8 @@ Contains:
 <ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
 <ows:UpperCorner>180.0 90.0</ows:UpperCorner>
 </ows:BoundingBox>
-</wcs:CoverageSummary>```
+</wcs:CoverageSummary>
+```
 
 #### NetCDF 3 output
 
