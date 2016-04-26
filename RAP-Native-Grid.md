@@ -200,7 +200,9 @@ Layer Preview / states-on-temperature and choose PNG in the dropdown:
 
 ![states-on-temperature.png](states-on-temperature.png)
 
-### WCS
+## WCS
+
+### Capabilities
 
 [WCS 2.0.1 GetCapabilities on localhost:8080](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities)
 
@@ -220,15 +222,68 @@ Contains:
 </wcs:CoverageSummary>
 ```
 
-#### NetCDF 3 output
+### NetCDF-3 output
 
-http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103
+Request: [GetCoverage ```rap__Temperature_surface``` in NetCDF-3 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
-[rap__Temperature_surface.nc](rap__Temperature_surface.nc)
+Output: [rap__Temperature_surface.nc](rap__Temperature_surface.nc)
 
-#### NetCDF 4 output
+Output of ```ncdump -h rap__Temperature_surface.nc```
+```
+netcdf rap__Temperature_surface {
+dimensions:
+	y = 834 ;
+	x = 953 ;
+variables:
+	float y(y) ;
+		y:long_name = "y coordinate of projection" ;
+		y:units = "m" ;
+		y:standard_name = "projection_y_coordinate" ;
+	float x(x) ;
+		x:long_name = "x coordinate of projection" ;
+		x:units = "m" ;
+		x:standard_name = "projection_x_coordinate" ;
+	float Temperature_surface(y, x) ;
+		Temperature_surface:units = "K" ;
+		Temperature_surface:_FillValue = NaNf ;
+		Temperature_surface:grid_mapping = "lambert_conformal_conic" ;
+	char lambert_conformal_conic ;
+		lambert_conformal_conic:latitude_of_projection_origin = 0. ;
+		lambert_conformal_conic:false_northing = 0. ;
+		lambert_conformal_conic:false_easting = 0. ;
+		lambert_conformal_conic:longitude_of_central_meridian = -100. ;
+		lambert_conformal_conic:standard_parallel = 45., 33. ;
+		lambert_conformal_conic:grid_mapping_name = "lambert_conformal_conic" ;
+		lambert_conformal_conic:spatial_ref = "PROJCS[\"WGS 84 / LCC USA\", \n",
+			" GEOGCS[\"WGS 84\", \n",
+			" DATUM[\"WGS_1984\", \n",
+			"  SPHEROID[\"WGS_1978\", 6378135.0, 298.26]], \n",
+			" PRIMEM[\"Greenwich\", 0.0], \n",
+			" UNIT[\"degree\", 0.017453292519943295], \n",
+			" AXIS[\"Longitude\", EAST], \n",
+			" AXIS[\"Latitude\", NORTH]], \n",
+			" PROJECTION[\"Lambert_Conformal_Conic_2SP\"], \n",
+			" PARAMETER[\"central_meridian\", -100.0], \n",
+			" PARAMETER[\"latitude_of_origin\", 0.0], \n",
+			" PARAMETER[\"standard_parallel_1\", 45.0], \n",
+			" PARAMETER[\"false_easting\", 0.0], \n",
+			" PARAMETER[\"false_northing\", 0.0], \n",
+			" PARAMETER[\"scale_factor\", 1.0], \n",
+			" PARAMETER[\"standard_parallel_2\", 33.0], \n",
+			" UNIT[\"m\", 1.0], \n",
+			" AXIS[\"x\", EAST], \n",
+			" AXIS[\"y\", NORTH], \n",
+			" AUTHORITY[\"EPSG\",\"42103\"]]" ;
+		lambert_conformal_conic:GeoTransform = "-6910592.926608178 13588.405047763214 0.0 9671782.893228794 0.0 -12734.590890487716" ;
+}
+```
+### NetCDF-4 output
 
-http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103
+Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/latest/en/user/extensions/netcdf-out/nc4.html) and changing request to use```format=application/x-netcdf4```.
+
+Request: [GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+
+(Only change is ```format=application/x-netcdf4```).
 
 [rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
 
@@ -238,4 +293,4 @@ Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed 
 
 ![rap__Temperature_surface.nc.panoply.png](rap__Temperature_surface.nc.panoply.png)
 
-[rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF 5 metadata.
+[rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF5 metadata.
