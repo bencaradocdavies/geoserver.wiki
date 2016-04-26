@@ -27,7 +27,9 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
 
 ## Build
 
-**Built artifacts (zip files) are available on request.** Downloading these will remove the need to build from source.
+**Built artifacts (zip files) are available on request.**
+
+Downloading these will remove the need to build from source.
 
 
 ### Requirements
@@ -109,6 +111,8 @@ cd geoserver-2.9-SNAPSHOT
 ```
 
 ## Start GeoServer
+
+GeoServer ```2.9-SNAPSHOT``` requires Java 8.
 
 In ```bash``` on Linux:
 ```
