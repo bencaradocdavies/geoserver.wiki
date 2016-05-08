@@ -126,7 +126,7 @@ JAVA_OPTS="-Xmx1024m" bin/startup.sh
 
 ### ```cf-standard-name-table.xml```
 
-To be remove the ```ERROR [netcdf.layer]``` with ```SAXParseException``` on GeoServer startup, install the CF Conventions [cf-standard-name-table.xml](http://cfconventions.org/Data/cf-standard-names/28/src/cf-standard-name-table.xml).
+To be remove the ```ERROR [netcdf.layer]``` with ```SAXParseException``` on GeoServer startup, install the CF Conventions [cf-standard-name-table.xml](http://cfconventions.org/Data/cf-standard-names/28/src/cf-standard-name-table.xml) by copying it into the the top level of the GeoServer data directory..
 
 ## Configuration
 Navigate to the [GeoServer web interface on localhost:8080](http://localhost:8080/geoserver/web/).
