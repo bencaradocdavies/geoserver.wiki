@@ -224,7 +224,7 @@ Layer Groups / Add new layer group:
 * Name: ```states-on-temperature``` 
 * Add layer ```Temperature_surface``` 
 * Add layer ```states```  
-* Set Bounds to -4000000/1000000/4000000/8000000
+* Set Bounds to -4000000 / 1000000 / 4000000 / 8000000
 * Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:
 ```
 42103=PROJCS["WGS 84 / LCC USA",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS_1978",6378135,298.26]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic_2SP"],PARAMETER["central_meridian",-100.0],PARAMETER["latitude_of_origin",0],PARAMETER["standard_parallel_1",33.0],PARAMETER["standard_parallel_2",45.0],UNIT["Meter",1]]
@@ -265,7 +265,7 @@ Contains:
 
 ### NetCDF-3 output
 
-Request: [```localhost:8080``` WCS 2.0.1 GetCoverage for```rap__Temperature_surface``` in NetCDF-3 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+Request: [```localhost:8080``` WCS 2.0.1 GetCoverage for```rap__Temperature_surface``` in NetCDF-3 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 Output: [rap__Temperature_surface.nc](rap__Temperature_surface.nc)
 
@@ -324,7 +324,7 @@ variables:
 
 Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/latest/en/user/extensions/netcdf-out/nc4.html) and changing request to use```format=application/x-netcdf4```.
 
-Request: [```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (``EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+Request: [```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 Output: [rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
 
