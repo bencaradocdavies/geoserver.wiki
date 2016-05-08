@@ -152,7 +152,7 @@ Stores / Add new store then Raster data sources / GRIB:
 * URL: (browse to file)  
 * Press Save.
 
-Wait for coverage indices to be created. This took six minutes and 40 seconds on a slow desktop.
+Wait for coverage indices to be created. This took six minutes and 40 seconds on a low-power desktop computer.
 
 
 ### Layer
