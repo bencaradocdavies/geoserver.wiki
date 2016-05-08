@@ -139,7 +139,8 @@ Login with the default username/password of admin/geoserver
 Workspaces / Add new workspace:
 * Name: rap  
 * Namespace URI: http://rapidrefresh.noaa.gov/ (arbitrary so why not point home)
-
+* (Optional but convenient) Select the Default Workspace checkbox
+* Press Submit
 
 ### Store
 
