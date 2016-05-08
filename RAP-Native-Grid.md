@@ -101,18 +101,18 @@ This example uses:
 In ```bash``` on Linux:
 ```
 ZIP_DIR=/path/to/geoserver/zip/files
-unzip $ZIP_DIR/geoserver-2.9-SNAPSHOT-bin.zip
+unzip $ZIP_DIR/geoserver-2.10-SNAPSHOT-bin.zip
 (
-    cd geoserver-2.9-SNAPSHOT/webapps/geoserver/WEB-INF/lib
-    unzip -o $ZIP_DIR/geoserver-2.9-SNAPSHOT-grib-plugin.zip
-    unzip -o $ZIP_DIR/geoserver-2.9-SNAPSHOT-netcdf-out-plugin.zip
+    cd geoserver-2.10-SNAPSHOT/webapps/geoserver/WEB-INF/lib
+    unzip -o $ZIP_DIR/geoserver-2.10-SNAPSHOT-grib-plugin.zip
+    unzip -o $ZIP_DIR/geoserver-2.10-SNAPSHOT-netcdf-out-plugin.zip
 )
-cd geoserver-2.9-SNAPSHOT
+cd geoserver-2.10-SNAPSHOT
 ```
 
 ## Start GeoServer
 
-GeoServer ```2.9-SNAPSHOT``` requires Java 8.
+GeoServer ```2.10-SNAPSHOT``` requires Java 8.
 
 In ```bash``` on Linux:
 ```
