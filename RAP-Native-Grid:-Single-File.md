@@ -93,7 +93,7 @@ Layer Groups / Add new layer group:
 ```
 * Press Save.
 
-## WMS from single file
+## WMS
 
 Now view the ```states-on-temperature``` layer group.
 
@@ -102,7 +102,7 @@ Layer Preview / states-on-temperature and choose PNG in the dropdown:
 
 ![states-on-temperature.png](states-on-temperature.png)
 
-## WCS from single file
+## WCS
 
 
 ### Capabilities
