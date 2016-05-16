@@ -240,7 +240,7 @@ Layer Groups / Add new layer group:
 ```
 * Press Save.
 
-## WMS
+## WMS from single file
 
 Now view the ```states-on-temperature``` layer group.
 
@@ -249,7 +249,7 @@ Layer Preview / states-on-temperature and choose PNG in the dropdown:
 
 ![states-on-temperature.png](states-on-temperature.png)
 
-## WCS
+## WCS from single file
 
 
 ### Capabilities
@@ -345,7 +345,7 @@ Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed 
 ![rap__Temperature_surface.nc.panoply.png](rap__Temperature_surface.nc.panoply.png)
 
 
-## ImageMosaic WCS over time
+## WCS from ImageMosaic over time
 
 ### Configuration
 
