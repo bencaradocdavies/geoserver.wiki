@@ -74,6 +74,15 @@ Changes in this branch:
 * Support for NetCDF files with rotated pole projections. This includes RAP native grid GRIB2 files, which are read by NetCDF-Java and presented to GeoTools using the NetCDF-Java CDM API.
 
 
+### GeoWebCache
+
+Check out and build the GeoWebCache ```master``` branch:  
+https://github.com/GeoWebCache/geowebcache
+```
+mvn -nsu -DskipTests clean install
+```
+
+
 ### GeoServer
 
 Check out and build the GeoServer ```rap-native-grid``` branch:  
