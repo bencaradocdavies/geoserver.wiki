@@ -1,0 +1,199 @@
+# GeoServer support for RAP native grid GRIB2 files: WCS from a single file
+
+
+## Configuration
+
+
+### Store
+
+The GeoServer web interface requires GRIB2 files to have a recognised GRIB2 file extension such as ```.grib2```. A symbolic link will work and the link target will be used for all operations.
+
+Stores / Add new store then Raster data sources / GRIB: 
+* Workspace: rap  
+* Data source name: rap00 (could be anything)  
+* URL: (browse to file)  
+* Press Save.
+
+Wait for coverage indices to be created. This took six minutes and 40 seconds on a low-power desktop computer.
+
+
+### Layer
+
+Choose ```Temperature_surface``` and follow the Publish link
+
+Minimal required SRS setup (does not matter but must be set):
+
+* Set the Declared SRS by pressing the Find button and searching for 4326.  
+
+* Select Reproject native to declared  .
+
+* Leave the Lat/Lon Bounding Box as -180/-90/180/90 because Lat/Lon bounding boxes do not work well for rasters over the north pole.
+
+* Press Save.
+
+
+### Style
+
+Styles / New  style and add one called "temperature" with this content (everything else as default) and press Submit:
+
+```
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<StyledLayerDescriptor version="1.0.0" 
+    xsi:schemaLocation="http://www.opengis.net/sld StyledLayerDescriptor.xsd" 
+    xmlns="http://www.opengis.net/sld" 
+    xmlns:ogc="http://www.opengis.net/ogc" 
+    xmlns:xlink="http://www.w3.org/1999/xlink" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <NamedLayer>
+    <Name>temperature</Name>
+    <UserStyle>
+      <Title>Temperature (K)</Title>
+      <FeatureTypeStyle>
+        <Rule>
+          <RasterSymbolizer>
+            <ColorMap>
+              <ColorMapEntry color="#000000" quantity="212" opacity="0" />
+              <ColorMapEntry color="#000000" quantity="213" />
+              <ColorMapEntry color="#000000" quantity="243" />
+              <ColorMapEntry color="#FF0000" quantity="273" />
+              <ColorMapEntry color="#FFFF00" quantity="303" />
+              <ColorMapEntry color="#FFFFFF" quantity="333" />
+              <ColorMapEntry color="#FFFFFF" quantity="363" />
+              <ColorMapEntry color="#FFFFFF" quantity="364" opacity="0" />
+            </ColorMap>
+          </RasterSymbolizer>
+        </Rule>
+      </FeatureTypeStyle>
+    </UserStyle>
+  </NamedLayer>
+</StyledLayerDescriptor>
+```
+
+Note that this is a naïve ColorMap and production should use perceptually uniform colormaps. See the [discussion and examples in the Matplotlib user manual](http://matplotlib.org/users/colormaps.html).
+
+In Layers:
+* Select ```rap:Temperature_surface```
+* Select the Publishing tab
+* Change the Default style to ```temperature```
+* Press Save
+
+
+### Layer group
+
+A layer group is an easy way of layering the well-known ```topp:states``` layer on the RAP native grid ```Temperature_surface``` to see if they line up.
+
+Layer Groups / Add new layer group:
+* Name: ```states-on-temperature``` 
+* Add layer ```Temperature_surface``` 
+* Add layer ```states```  
+* Set Bounds to -4000000 / 1000000 / 4000000 / 8000000
+* Set the CRS to ```EPSG:42103```, a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North. GeoServer is shipped with this unofficial definition:
+```
+42103=PROJCS["WGS 84 / LCC USA",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS_1978",6378135,298.26]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]],PROJECTION["Lambert_Conformal_Conic_2SP"],PARAMETER["central_meridian",-100.0],PARAMETER["latitude_of_origin",0],PARAMETER["standard_parallel_1",33.0],PARAMETER["standard_parallel_2",45.0],UNIT["Meter",1]]
+```
+* Press Save.
+
+## WMS from single file
+
+Now view the ```states-on-temperature``` layer group.
+
+Layer Preview / states-on-temperature and choose PNG in the dropdown:  
+[WMS 1.1.0 GetMap on localhost:8080](http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=states-on-temperature&styles=&bbox=-4000000.0,1000000.0,4000000.0,8000000.0&width=768&height=672&srs=EPSG:42103&format=image%2Fpng)
+
+![states-on-temperature.png](states-on-temperature.png)
+
+## WCS from single file
+
+
+### Capabilities
+
+Request: [```localhost:8080``` WCS 2.0.1 GetCapabilities](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCapabilities)
+
+Contains:
+
+```
+<wcs:CoverageSummary>
+<wcs:CoverageId>rap__Temperature_surface</wcs:CoverageId><wcs:CoverageSubtype>RectifiedGridCoverage</wcs:CoverageSubtype>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
+<ows:UpperCorner>180.0 90.0</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+<ows:BoundingBox crs="http://www.opengis.net/def/crs/EPSG/0/EPSG:4326">
+<ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
+<ows:UpperCorner>180.0 90.0</ows:UpperCorner>
+</ows:BoundingBox>
+</wcs:CoverageSummary>
+```
+
+### NetCDF-3 output
+
+Request: [```localhost:8080``` WCS 2.0.1 GetCoverage for```rap__Temperature_surface``` in NetCDF-3 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+
+Output: [rap__Temperature_surface.nc](rap__Temperature_surface.nc)
+
+Output of ```ncdump -h rap__Temperature_surface.nc```:
+```
+netcdf rap__Temperature_surface {
+dimensions:
+	y = 834 ;
+	x = 953 ;
+variables:
+	float y(y) ;
+		y:long_name = "y coordinate of projection" ;
+		y:units = "m" ;
+		y:standard_name = "projection_y_coordinate" ;
+	float x(x) ;
+		x:long_name = "x coordinate of projection" ;
+		x:units = "m" ;
+		x:standard_name = "projection_x_coordinate" ;
+	float Temperature_surface(y, x) ;
+		Temperature_surface:units = "K" ;
+		Temperature_surface:_FillValue = NaNf ;
+		Temperature_surface:grid_mapping = "lambert_conformal_conic" ;
+	char lambert_conformal_conic ;
+		lambert_conformal_conic:latitude_of_projection_origin = 0. ;
+		lambert_conformal_conic:false_northing = 0. ;
+		lambert_conformal_conic:false_easting = 0. ;
+		lambert_conformal_conic:longitude_of_central_meridian = -100. ;
+		lambert_conformal_conic:standard_parallel = 45., 33. ;
+		lambert_conformal_conic:grid_mapping_name = "lambert_conformal_conic" ;
+		lambert_conformal_conic:spatial_ref = "PROJCS[\"WGS 84 / LCC USA\", \n",
+			" GEOGCS[\"WGS 84\", \n",
+			" DATUM[\"WGS_1984\", \n",
+			"  SPHEROID[\"WGS_1978\", 6378135.0, 298.26]], \n",
+			" PRIMEM[\"Greenwich\", 0.0], \n",
+			" UNIT[\"degree\", 0.017453292519943295], \n",
+			" AXIS[\"Longitude\", EAST], \n",
+			" AXIS[\"Latitude\", NORTH]], \n",
+			" PROJECTION[\"Lambert_Conformal_Conic_2SP\"], \n",
+			" PARAMETER[\"central_meridian\", -100.0], \n",
+			" PARAMETER[\"latitude_of_origin\", 0.0], \n",
+			" PARAMETER[\"standard_parallel_1\", 45.0], \n",
+			" PARAMETER[\"false_easting\", 0.0], \n",
+			" PARAMETER[\"false_northing\", 0.0], \n",
+			" PARAMETER[\"scale_factor\", 1.0], \n",
+			" PARAMETER[\"standard_parallel_2\", 33.0], \n",
+			" UNIT[\"m\", 1.0], \n",
+			" AXIS[\"x\", EAST], \n",
+			" AXIS[\"y\", NORTH], \n",
+			" AUTHORITY[\"EPSG\",\"42103\"]]" ;
+		lambert_conformal_conic:GeoTransform = "-6910592.926608178 13588.405047763214 0.0 9671782.893228794 0.0 -12734.590890487716" ;
+}
+```
+
+
+### NetCDF-4 output
+
+Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/latest/en/user/extensions/netcdf-out/nc4.html) and changing request to use```format=application/x-netcdf4```.
+
+Request: [```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+
+Output: [rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
+
+
+### Panoply
+
+Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/) ([rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF5 metadata):
+
+![rap__Temperature_surface.nc.panoply.png](rap__Temperature_surface.nc.panoply.png)
+
