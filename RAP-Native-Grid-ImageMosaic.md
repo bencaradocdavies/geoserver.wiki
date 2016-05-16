@@ -1,8 +1,6 @@
 # GeoServer support for RAP native grid GRIB2 files: WCS from an ImageMosaic over time
 
-## WCS from ImageMosaic over time
-
-### Configuration
+## Configuration
 
 [datastore.properties](datastore.properties)
 ```
@@ -69,7 +67,7 @@ passwd = rap
 </Indexer>
 ```
 
-### Panoply
+## Panoply
 
 ![rap__Pressure_surface.gif](rap__Pressure_surface.gif)
 
