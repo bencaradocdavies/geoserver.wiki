@@ -397,7 +397,8 @@ passwd = rap
 ```
 
 [rap.xml](rap.xml)
-```<?xml version="1.0" encoding="UTF-8"?>
+```
+<?xml version="1.0" encoding="UTF-8"?>
 <Indexer>
     <coverages>
         <coverage>
