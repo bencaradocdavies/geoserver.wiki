@@ -154,5 +154,5 @@ Workspaces / Add new workspace:
 
 ## Stores and services
 
-* [Rap Native Grid: Single File]
-* [Rap Native Grid: ImageMosaic]
+* [Rap Native Grid: Single File](Rap Native Grid: Single File)
+* [Rap Native Grid: ImageMosaic](Rap Native Grid: ImageMosaic)
