@@ -67,7 +67,7 @@ Changes now merged into ```master``` include:
 Check out and build the GeoTools ```rap-native-grid``` branch:  
 https://github.com/bencaradocdavies/geotools/tree/rap-native-grid
 ```
-mvn -nsu -DskipTests -Dall clean install
+mvn -llr -nsu -DskipTests -Dall clean install
 ```
 Changes in this branch:
 * Dependency on NetCDF-Java custom local build ```4.6.6-SNAPSHOT```.
@@ -79,7 +79,7 @@ Changes in this branch:
 Check out and build the GeoWebCache ```master``` branch:  
 https://github.com/GeoWebCache/geowebcache
 ```
-mvn -nsu -DskipTests clean install
+mvn -llr -nsu -DskipTests clean install
 ```
 
 
@@ -89,8 +89,8 @@ Check out and build the GeoServer ```rap-native-grid``` branch:
 https://github.com/bencaradocdavies/geoserver/tree/rap-native-grid
 ```
 cd src
-mvn -nsu -DskipTests -Prelease clean install
-mvn -nsu assembly:attached
+mvn -llr -nsu -DskipTests -Prelease clean install
+mvn -llr -nsu assembly:attached
 ```
 Built artifacts (zip file) can be found in ```src/target/release```.
 
