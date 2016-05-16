@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Indexer>
+    <coverages>
+        <coverage>
+            <name>Pressure_surface</name>
+        </coverage>
+        <coverage>
+            <name>Temperature_surface</name>
+        </coverage>
+    </coverages>
+    <parameters>
+        <parameter name="uniqueTimeAttribute" value="true"/>
+    </parameters>
+</Indexer>
