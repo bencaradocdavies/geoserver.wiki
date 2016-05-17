@@ -2,7 +2,7 @@
 
 ## Configuration
 
-[datastore.properties](datastore.properties)
+[datastore.properties](rap-native-grid/datastore.properties)
 ```
 SPI = org.geotools.data.h2.H2DataStoreFactory
 database = rap
@@ -10,7 +10,7 @@ user = rap
 passwd = rap
 ```
 
-[indexer.xml](indexer.xml)
+[indexer.xml](rap-native-grid/indexer.xml)
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <Indexer>
@@ -49,7 +49,7 @@ passwd = rap
 </Indexer>
 ```
 
-[rap.xml](rap.xml)
+[rap.xml](rap-native-grid/rap.xml)
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <Indexer>
@@ -69,6 +69,6 @@ passwd = rap
 
 ## Panoply
 
-![rap__Pressure_surface.gif](rap__Pressure_surface.gif)
+![rap__Pressure_surface.gif](rap-native-grid/rap__Pressure_surface.gif)
 
-![rap__Temperature_surface.gif](rap__Temperature_surface.gif)
+![rap__Temperature_surface.gif](rap-native-grid/rap__Temperature_surface.gif)

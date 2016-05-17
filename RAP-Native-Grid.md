@@ -1,6 +1,6 @@
 # GeoServer support for RAP native grid GRIB2 files
 
-![image](states-on-temperature.png)
+![states-on-temperature.png](rap-native-grid/states-on-temperature.png)
 ```topp:states``` overlaid on ```Temperature_surface``` from an RAP native GRIB2 file, rendered in a Lambert conformal conic projection with standard parallels at 33 and 45 degrees North.
 
 

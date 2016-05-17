@@ -100,7 +100,7 @@ Now view the ```states-on-temperature``` layer group.
 Layer Preview / states-on-temperature and choose PNG in the dropdown:  
 [WMS 1.1.0 GetMap on localhost:8080](http://localhost:8080/geoserver/wms?service=WMS&version=1.1.0&request=GetMap&layers=states-on-temperature&styles=&bbox=-4000000.0,1000000.0,4000000.0,8000000.0&width=768&height=672&srs=EPSG:42103&format=image%2Fpng)
 
-![states-on-temperature.png](states-on-temperature.png)
+![states-on-temperature.png](rap-native-grid/states-on-temperature.png)
 
 ## WCS
 
@@ -129,7 +129,7 @@ Contains:
 
 Request: [```localhost:8080``` WCS 2.0.1 GetCoverage for```rap__Temperature_surface``` in NetCDF-3 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
-Output: [rap__Temperature_surface.nc](rap__Temperature_surface.nc)
+Output: [rap__Temperature_surface.nc](rap-native-grid/rap__Temperature_surface.nc)
 
 Output of ```ncdump -h rap__Temperature_surface.nc```:
 ```
@@ -188,12 +188,12 @@ Requires [installation of NetCDF-4 native libraries](http://docs.geoserver.org/l
 
 Request: [```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
-Output: [rap__Temperature_surface.nc4](rap__Temperature_surface.nc4)
+Output: [rap__Temperature_surface.nc4](rap-native-grid/rap__Temperature_surface.nc4)
 
 
 ### Panoply
 
-Screenshot of [rap__Temperature_surface.nc](rap__Temperature_surface.nc) viewed in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/) ([rap__Temperature_surface.nc4](rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF5 metadata):
+Screenshot of [rap__Temperature_surface.nc](rap-native-grid/rap__Temperature_surface.nc) viewed in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/) ([rap__Temperature_surface.nc4](rap-native-grid/rap__Temperature_surface.nc4) looks just the same but Panoply displays HDF5 metadata):
 
-![rap__Temperature_surface.nc.panoply.png](rap__Temperature_surface.nc.panoply.png)
+![rap__Temperature_surface.nc.panoply.png](rap-native-grid/rap__Temperature_surface.nc.panoply.png)
 
