@@ -2,7 +2,7 @@
 
 ## Configuration
 
-First complete the configuration describe in [GeoServer support for RAP native grid GRIB2 files](RAP-Native-Grid).
+First complete the configuration described in [GeoServer support for RAP native grid GRIB2 files](RAP-Native-Grid).
 
 ### Store
 
