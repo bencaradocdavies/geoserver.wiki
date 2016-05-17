@@ -1,4 +1,4 @@
-# GeoServer support for RAP native grid GRIB2 files: WCS from an ImageMosaic over time
+# GeoServer support for RAP native grid GRIB2 files: WCS from an ImageMosaic time series
 
 ## Configuration
 
