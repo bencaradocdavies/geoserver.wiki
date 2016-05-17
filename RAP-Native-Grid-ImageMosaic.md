@@ -1,5 +1,8 @@
 # GeoServer support for RAP native grid GRIB2 files: WCS from an ImageMosaic time series
 
+![rap__Pressure_surface.gif](rap-native-grid/rap__Pressure_surface.gif)
+```Pressure_surface``` from four RAP native grid GRIB2 files, converted to a NetCDF-4 time series on a Lambert projection with GeoServer ImageMosaic WCS, and animated with NASA Panoply.
+
 ## Configuration
 
 First complete the configuration described in [GeoServer support for RAP native grid GRIB2 files](RAP-Native-Grid).
