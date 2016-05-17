@@ -154,5 +154,7 @@ Workspaces / Add new workspace:
 
 ## Stores and services
 
-* [RAP Native Grid: Single File](RAP-Native-Grid-Single-File)
-* [RAP Native Grid: ImageMosaic](RAP-Native-Grid-ImageMosaic)
+Configuration of stores and services differs for data in a single file or an ImageMosaic time series:
+
+* [Single file](RAP-Native-Grid-Single-File)
+* [ImageMosaic time series](RAP-Native-Grid-ImageMosaic)
