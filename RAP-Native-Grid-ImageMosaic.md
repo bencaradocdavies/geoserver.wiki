@@ -109,6 +109,8 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
 
 ## Panoply
 
+Output NetCDF files animated in NASA Panoply (AVI converted to GIF with ImageMagick).
+
 ![rap__Pressure_surface.gif](rap-native-grid/rap__Pressure_surface.gif)
 
 ![rap__Temperature_surface.gif](rap-native-grid/rap__Temperature_surface.gif)
