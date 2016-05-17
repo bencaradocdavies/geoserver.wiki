@@ -1,8 +1,8 @@
-# GeoServer support for RAP native grid GRIB2 files: WCS from a single file
-
+# GeoServer support for RAP native grid GRIB2 files: WMS and WCS from a single file
 
 ## Configuration
 
+First complete the configuration describe in [GeoServer support for RAP native grid GRIB2 files](RAP-Native-Grid).
 
 ### Store
 
