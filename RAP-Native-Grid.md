@@ -154,7 +154,7 @@ Workspaces / Add new workspace:
 
 ## Stores and services
 
-Configuration of stores and services differs for data in a single file or an ImageMosaic time series:
+Configuration of stores and services differs for a single data file or an ImageMosaic time series of data files:
 
 * [Single file](RAP-Native-Grid-Single-File)
 * [ImageMosaic time series](RAP-Native-Grid-ImageMosaic)
