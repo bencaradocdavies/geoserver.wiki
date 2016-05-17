@@ -21,6 +21,8 @@ Place [netcdf.projections.properties](rap-native-grid/netcdf.projections.propert
 * Either rename or create a symbolic link for each file so that it can be discovered via its ```.grib2``` extension.
 * Place the ```datastore.properties```, ```indexer.xml```, and ```rap.xml``` in the same directory.
 
+### ```datastore.properties```
+
 Granule store configuration file [datastore.properties](rap-native-grid/datastore.properties):
 ```
 SPI = org.geotools.data.h2.H2DataStoreFactory
@@ -34,6 +36,8 @@ passwd = rap
 ```
 java.lang.IllegalArgumentException: Invalid mosaic schema SimpleFeatureTypeImpl Pressure_surface identified extends Feature(the_geom:the_geom,imageindex:imageindex,time:time), it should have a geometry and a location property of name null
 ```
+
+### ```indexer.xml```
 
 ImageMosaic configuration file [indexer.xml](rap-native-grid/indexer.xml):
 ```
@@ -74,6 +78,8 @@ ImageMosaic configuration file [indexer.xml](rap-native-grid/indexer.xml):
 </Indexer>
 ```
 
+### ```rap.xml```
+
 NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -91,7 +97,15 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
     </parameters>
 </Indexer>
 ```
+## Store
 
+## Layer
+
+### WCS requests
+
+[```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Pressure_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+
+[```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_sigma&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 ## Panoply
 
