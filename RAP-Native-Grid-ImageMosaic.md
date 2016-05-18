@@ -205,3 +205,4 @@ Output NetCDF files animated in [NASA Panoply](http://www.giss.nasa.gov/tools/pa
 ## Notes
 
 * Units not yet configured.
+* Output of variable with ```sigma``` dimension not yet tested.
