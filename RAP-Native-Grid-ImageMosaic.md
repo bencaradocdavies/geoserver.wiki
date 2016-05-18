@@ -134,7 +134,7 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
 
 ## Disable GeoWebCache
 
-No needed, and turning it off disables error messages.
+Not needed, and turning it off disables error messages.
 
 In Tile Caching / Caching Defaults / Default Caching Options for GeoServer Layers:
 
