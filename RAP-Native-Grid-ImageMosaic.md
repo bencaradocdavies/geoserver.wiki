@@ -175,7 +175,10 @@ Layers / Add a new layer:
 * Press Save
 
 
-## WCS requests
+## Output
+
+
+### WCS requests
 
 Parameters:
 * ```localhost:8080```
