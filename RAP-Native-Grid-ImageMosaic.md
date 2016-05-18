@@ -3,6 +3,15 @@
 ![rap__Pressure_surface.gif](rap-native-grid/rap__Pressure_surface.gif)
 ```Pressure_surface``` from four RAP native grid GRIB2 files, converted to a NetCDF-4 time series on a Lambert projection with GeoServer ImageMosaic WCS, and animated with NASA Panoply.
 
+## Quick start
+
+1. Install [netcdf.projections.properties](rap-native-grid/netcdf.projections.properties)
+1. Install [datastore.properties](rap-native-grid/datastore.properties)
+1. Install [indexer.xml](rap-native-grid/indexer.xml)
+1. Install [rap.xml](rap-native-grid/rap.xml)
+1. Use the web interface to add an ImageMosaic store
+1. Use the web interface to publish the layers and enable the time dimension
+
 ## Configuration
 
 First complete the configuration described in [GeoServer support for RAP native grid GRIB2 files](RAP-Native-Grid).
