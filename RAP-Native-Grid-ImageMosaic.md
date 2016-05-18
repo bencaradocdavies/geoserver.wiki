@@ -128,7 +128,7 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
 </Indexer>
 ```
 * All coverages in use must be listed here.
-* Only coverages listed here are index, so parsimonious listings make indexing much, much, faster.
+* Only coverages listed here are indexed, so parsimonious listings make indexing much, much, faster.
 * The undocumented ```uniqueTimeAttribute``` parameter is mandatory for RAP native GRIB2 files. This parameter enables special handling of the multiple ```timeN``` time dimension variables present in these files (as presented via the CDM interface). See [the only actual non-code documentation in existence](http://geoserver.geo-solutions.it/downloads/releases/2.8.x-netcdf/readme.txt). All other mention of time variables should refer only to ```time``.
 
 
