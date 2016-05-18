@@ -137,7 +137,7 @@ Store / Add new Store / ImageMosaic:
 * Connection Parameters / URL: ```file:data/rap```
 * Press Save
 
-It will take one or more minutes to index the files, depending on the number ov coverages configured in the NetCDF auxiliary file.
+It will take seconds to minutes to index the files, depending on the number of coverages configured in the NetCDF auxiliary file.
 
 
 ## Layer
@@ -151,6 +151,7 @@ Layers / Add a new layer:
 * Check Time / Enabled
 * Select the first item on each the two drop downs
 * Press Save
+
 
 ## WCS requests
 
@@ -168,7 +169,7 @@ The requests:
 
 ## Panoply
 
-Output NetCDF files animated in NASA Panoply (AVI converted to GIF with ImageMagick).
+Output NetCDF files animated in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/) (AVI converted to GIF with ImageMagick).
 
 ![rap__Pressure_surface.gif](rap-native-grid/rap__Pressure_surface.gif)
 
