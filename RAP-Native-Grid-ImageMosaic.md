@@ -127,6 +127,9 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
     </parameters>
 </Indexer>
 ```
+* All coverages in use must be listed here.
+* Only coverages listed here are index, so parsimonious listings make indexing much, much, faster.
+* The undocumented ```uniqueTimeAttribute``` parameter is mandatory for RAP native GRIB2 files. This parameter enables special handling of the multiple ```timeN``` time dimension variables present in these files (as presented via the CDM interface). See [the only actual non-code documentation in existence](http://geoserver.geo-solutions.it/downloads/releases/2.8.x-netcdf/readme.txt). All other mention of time variables should refer only to ```time``.
 
 
 ## Disable GeoWebCache
@@ -176,6 +179,7 @@ The requests:
 * [```rap__Pressure_surface```](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 * [```rap__Temperature_surface```](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+
 
 ## Panoply
 
