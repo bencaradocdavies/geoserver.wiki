@@ -22,7 +22,7 @@ This page describes modifications to NetCDF-Java and GeoTools to enable the cons
 * GeoServer master recently underwent upgrade to Wicket 7 and Spring 4 and some issues have been encountered.
 * WMS is working and tested.
 * WCS is working and tested with both NetCDF-3 and NetCDF-4 output.
-* ImageMosaic over time has been tested for variables without sigma.
+* ImageMosaic time series has been tested for variables without sigma.
 
 
 ## Build
