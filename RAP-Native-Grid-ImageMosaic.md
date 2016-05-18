@@ -142,12 +142,16 @@ It will take one or more minutes to index the files, depending on the number ov 
 
 ## Layer
 
+For each coverage:
 
+Layers / Add a new layer:
+* Choose ```rap:mosaic``` from the dropdown
+* Follow the Publish link
 
 
 ## WCS requests
 
-The use:
+Parameters:
 * ```localhost:8080```
 * WCS 2.0.1 GetCoverage
 * NetCDF-4 output format
@@ -155,7 +159,7 @@ The use:
 
 The requests:
 
-* [```rap__Pressure_surface```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+* [```rap__Pressure_surface```](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 * [```rap__Temperature_surface```](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_sigma&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
