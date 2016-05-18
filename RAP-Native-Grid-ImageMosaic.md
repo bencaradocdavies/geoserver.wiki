@@ -6,7 +6,7 @@
 ## Quick start
 
 1. Install [netcdf.projections.properties](rap-native-grid/netcdf.projections.properties)
-1. Install the data files and rename or symlink 
+1. Install data files and rename or symlink with ```.grib``` extensions
 1. Install [datastore.properties](rap-native-grid/datastore.properties)
 1. Install [indexer.xml](rap-native-grid/indexer.xml)
 1. Install [rap.xml](rap-native-grid/rap.xml)
