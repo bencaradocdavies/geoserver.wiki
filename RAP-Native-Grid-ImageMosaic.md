@@ -34,6 +34,7 @@ Place [netcdf.projections.properties](rap-native-grid/netcdf.projections.propert
 
 * Obtain a time series of data files and place them in a directory, for example ```data/rap``` inside the GeoServer data directory.
     * [Latest RAP WRF native grid GRIB2 files from NOAA ESRL THREDDS](http://esrl.noaa.gov/gsd/thredds/catalog/rap/full/wrfnat/catalog.html)
+    * Use the ```.anl``` analysis file not the file ending with ```0000``` because the analysis file contains values that the ```0000``` file lacks. Ignore files ending with ```0000```.
 * Either rename or create a symbolic link for each file so that it can be discovered via its ```.grib2``` extension.
 * Place the ```datastore.properties```, ```indexer.xml```, and ```rap.xml``` in the same directory.
 
