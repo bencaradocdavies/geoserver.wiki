@@ -134,7 +134,14 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
 * The undocumented ```uniqueTimeAttribute``` parameter is mandatory for RAP native GRIB2 files. This parameter enables special handling of the multiple ```timeN``` time dimension variables present in these files (as presented via the CDM interface). See [the only actual non-code documentation in existence](http://geoserver.geo-solutions.it/downloads/releases/2.8.x-netcdf/readme.txt). All other mention of time variables should refer only to ```time```.
 
 
-## Disable GeoWebCache
+## Configuration via web
+
+Navigate to the [GeoServer web interface on localhost:8080](http://localhost:8080/geoserver/web/).
+
+Login with the default username/password of admin/geoserver
+
+
+### Disable GeoWebCache
 
 Not needed, and turning it off disables error messages.
 
@@ -144,7 +151,7 @@ In Tile Caching / Caching Defaults / Default Caching Options for GeoServer Layer
 * Press Submit
 
 
-## Store
+### Store
 
 Store / Add new Store / ImageMosaic:
 * Workspace: ```rap```
@@ -155,7 +162,7 @@ Store / Add new Store / ImageMosaic:
 It will take seconds to minutes to index the files, depending on the number of coverages configured in the NetCDF auxiliary file.
 
 
-## Layer
+### Layer
 
 For each coverage:
 
@@ -183,7 +190,7 @@ The requests:
 * [```rap__Temperature_surface```](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Temperature_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 
-## Panoply
+### Panoply
 
 Output NetCDF files animated in [NASA Panoply](http://www.giss.nasa.gov/tools/panoply/) (AVI converted to GIF with ImageMagick).
 
