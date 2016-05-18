@@ -114,7 +114,24 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
     </parameters>
 </Indexer>
 ```
+
+
+## Disable GeoWebCache
+
+No needed, and turning it off disables error messages.
+
+In Tile Caching / Caching Defaults / Default Caching Options for GeoServer Layers:
+
+* Uncheck Automatically configure a GeoWebCache layer for each new layer or layer group
+* Press submit
+
 ## Store
+
+Store / Add Store / ImageMosaic:
+
+Workspace: ```rap```
+Data Source Name: ```mosaic```
+Connection Parameters / URL: ```file:data/rap```
 
 ## Layer
 
