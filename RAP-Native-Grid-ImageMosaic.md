@@ -5,6 +5,7 @@
 
 ## Quick start
 
+1. Complete the configuration described in [GeoServer support for RAP native grid GRIB2 files](RAP-Native-Grid)
 1. Install [netcdf.projections.properties](rap-native-grid/netcdf.projections.properties) in ```user_projections```
 1. Install data files and rename or symlink with ```.grib``` extensions
 1. Install [datastore.properties](rap-native-grid/datastore.properties) beside the data files
