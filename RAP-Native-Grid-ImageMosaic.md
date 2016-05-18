@@ -97,6 +97,8 @@ ImageMosaic configuration file [indexer.xml](rap-native-grid/indexer.xml):
     </parameters>
 </Indexer>
 ```
+* Coverages listed here are available for publication.
+* The ```time``` dimension configures the ImageMosaic to concatenate files into a time series.
 * Using a name other than ```the_geom``` for the geometry attribute results in a web interface exception when publishing layers:
 ```
 java.lang.Exception: Unable to acquire test coverage for format:ImageMosaic at org.geoserver.catalog.CatalogBuilder.buildCoverage(CatalogBuilder.java:980) at org.geoserver.catalog.CatalogBuilder.buildCoverage(CatalogBuilder.java:859) at org.geoserver.web.data.layer.NewLayerPage.buildLayerInfo(NewLayerPage.java:344)
@@ -129,7 +131,7 @@ NetCDF auxiliary file [rap.xml](rap-native-grid/rap.xml):
 ```
 * All coverages in use must be listed here.
 * Only coverages listed here are indexed, so parsimonious listings make indexing much, much, faster.
-* The undocumented ```uniqueTimeAttribute``` parameter is mandatory for RAP native GRIB2 files. This parameter enables special handling of the multiple ```timeN``` time dimension variables present in these files (as presented via the CDM interface). See [the only actual non-code documentation in existence](http://geoserver.geo-solutions.it/downloads/releases/2.8.x-netcdf/readme.txt). All other mention of time variables should refer only to ```time``.
+* The undocumented ```uniqueTimeAttribute``` parameter is mandatory for RAP native GRIB2 files. This parameter enables special handling of the multiple ```timeN``` time dimension variables present in these files (as presented via the CDM interface). See [the only actual non-code documentation in existence](http://geoserver.geo-solutions.it/downloads/releases/2.8.x-netcdf/readme.txt). All other mention of time variables should refer only to ```time```.
 
 
 ## Disable GeoWebCache
