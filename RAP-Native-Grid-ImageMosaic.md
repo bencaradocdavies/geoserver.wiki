@@ -7,9 +7,9 @@
 
 1. Install [netcdf.projections.properties](rap-native-grid/netcdf.projections.properties) in ```user_projections```
 1. Install data files and rename or symlink with ```.grib``` extensions
-1. Install [datastore.properties](rap-native-grid/datastore.properties) beside data files
-1. Install [indexer.xml](rap-native-grid/indexer.xml) beside data files
-1. Install [rap.xml](rap-native-grid/rap.xml) beside data files
+1. Install [datastore.properties](rap-native-grid/datastore.properties) beside the data files
+1. Install [indexer.xml](rap-native-grid/indexer.xml) beside the data files
+1. Install [rap.xml](rap-native-grid/rap.xml) beside the data files
 1. Use the web interface to add an ImageMosaic store
 1. Use the web interface to publish the layers and enable the time dimension
 1. Make WCS requests
