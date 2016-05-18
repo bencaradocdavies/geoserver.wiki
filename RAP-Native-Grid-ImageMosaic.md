@@ -97,6 +97,16 @@ ImageMosaic configuration file [indexer.xml](rap-native-grid/indexer.xml):
     </parameters>
 </Indexer>
 ```
+* Using a name other than ```the_geom``` results in a web interface exception when publishing layers:
+```
+java.lang.Exception: Unable to acquire test coverage for format:ImageMosaic at org.geoserver.catalog.CatalogBuilder.buildCoverage(CatalogBuilder.java:980) at org.geoserver.catalog.CatalogBuilder.buildCoverage(CatalogBuilder.java:859) at org.geoserver.web.data.layer.NewLayerPage.buildLayerInfo(NewLayerPage.java:344)
+```
+* Omitting the ```location``` property results in failure configuring the ImageMosaic:
+```
+java.lang.IllegalArgumentException: Invalid mosaic schema SimpleFeatureTypeImpl Pressure_surface identified extends Feature(the_geom:the_geom,imageindex:imageindex,time:time), it should have a geometry and a location property of name null
+```
+* Omitting ```imageindex``` results in silent data corruption: all coverages have the values of the first coverage.
+
 
 ### ```rap.xml```
 
