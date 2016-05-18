@@ -137,16 +137,27 @@ Store / Add new Store / ImageMosaic:
 * Connection Parameters / URL: ```file:data/rap```
 * Press Save
 
+It will take one or more minutes to index the files, depending on the number ov coverages configured in the NetCDF auxiliary file.
+
 
 ## Layer
 
 
 
-### WCS requests
 
-[```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Pressure_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+## WCS requests
 
-[```localhost:8080``` WCS 2.0.1 GetCoverage ```rap__Temperature_surface``` in NetCDF-4 (```EPSG:42103```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_sigma&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+The use:
+* ```localhost:8080```
+* WCS 2.0.1 GetCoverage
+* NetCDF-4 output format
+* ```EPSG:42103``` (Lambert conformal conic centred on the contiguous United States)
+
+The requests:
+
+* [```rap__Pressure_surface```)](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_surface&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
+
+* [```rap__Temperature_surface```](http://localhost:8080/geoserver/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageid=rap__Pressure_sigma&format=application/x-netcdf4&outputcrs=http://www.opengis.net/def/crs/EPSG/0/42103)
 
 ## Panoply
 
