@@ -145,9 +145,12 @@ It will take one or more minutes to index the files, depending on the number ov 
 For each coverage:
 
 Layers / Add a new layer:
-* Choose ```rap:mosaic``` from the dropdown
+* Choose ```rap:mosaic``` from the drop down
 * Follow the Publish link
-
+* Select the Dimensions tab
+* Check Time / Enabled
+* Select the first item on each the two drop downs
+* Press Save
 
 ## WCS requests
 
