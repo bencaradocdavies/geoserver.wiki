@@ -200,3 +200,8 @@ Output NetCDF files animated in [NASA Panoply](http://www.giss.nasa.gov/tools/pa
 ![rap__Pressure_surface.gif](rap-native-grid/rap__Pressure_surface.gif)
 
 ![rap__Temperature_surface.gif](rap-native-grid/rap__Temperature_surface.gif)
+
+
+## Notes
+
+* Units not yet configured.
